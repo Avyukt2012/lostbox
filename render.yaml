@@ -1,0 +1,16 @@
+# Deploys Lostbox on Render's free plan: in Render choose New > Blueprint and pick this repository.
+services:
+  - type: web
+    name: lostbox
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: BETTER_AUTH_SECRET
+        generateValue: true
+      # A public demo has no email service, so people log in right after signing up.
+      - key: LOSTBOX_EMAIL_CONFIRMATION
+        value: "off"
